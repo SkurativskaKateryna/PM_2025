@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:qbp="http://www.qbp-simulator.com/Schema201212" targetNamespace="http://www.omg.org/bpmn20" exporter="ProM. http://www.promtools.org/prom6" exporterVersion="6.3" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd" xmlns:qbpapi="http://www.qbp-simulator.com/ApiSchema201212"><process id="proc_610023553">
+<startEvent id="node_75d23b75-73de-465d-b169-c674de094595" name="START EVENT"/>
+<endEvent id="node_49aa8499-d9e1-4e87-9d13-103e13011f2d" name="END EVENT"/>
+<task id="node_0cafd60e-9cad-4f8e-8a1a-8130d48f14cd" name="Select_compliant_plant"/>
+<task id="node_153db147-ade1-4a7f-8c9d-4280e6698370" name="Ask_for_availability"/>
+<task id="node_74cc8cd8-d4ab-4e66-b013-d93de4a56b50" name="Ask_for_approval"/>
+<task id="node_05fc0311-f2ac-4510-a090-73de4074bfa3" name="Return_rejection"/>
+<task id="node_da4a9dca-1e06-4d1e-b75d-183945306fb0" name="Notify_rejection"/>
+<task id="node_6dd1d843-0329-4df2-9003-e28fdea2b91b" name="Return_approval"/>
+<task id="node_de091ed1-018e-4bd0-b616-d6c5d7820b29" name="Send_confirmation_to_supplier"/>
+<task id="node_a0d953f0-af95-493b-b062-d7af6e3b33f8" name="Inspect_received_plant"/>
+<task id="node_79998388-24b5-434e-b6ac-b2f7556edc20" name="Record_engagement"/>
+<task id="node_292dc75d-38f4-42f9-89ff-e759dad6888e" name="Receive_invoice"/>
+<task id="node_37a07149-d088-4b65-bbc2-1c28ea87059b" name="Return_plant_accepted"/>
+<task id="node_31afd581-cccf-4651-804a-9b448604faa8" name="Reject_plant_and_send_it_backReject_plant_and_send_it_back"/>
+<task id="node_7ea07943-8a6e-4f88-a367-63adb3b469e3" name="Pay_invoice"/>
+<task id="node_f6d600ad-2313-4bd4-ad29-ff9928c4b687" name="DUMMY"/>
+<task id="node_95ec27fa-236e-4aa8-9d51-6a7319cef1a5" name="Plant_rent_request"/>
+<task id="node_04d21170-d9a4-43a2-bb88-e505f97044d5" name="Check_suppliers_equipment"/>
+<exclusiveGateway id="node_a6844c6e-06fe-45d2-8272-9d3db5052cf4" name="Exclusive gateway" gatewayDirection="Diverging">
+<incoming>
+node_560d48e5-5c08-4efc-92c2-0bce5e682287</incoming>
+<outgoing>
+node_b73fca53-0fff-4052-a6f3-adf3e67ae1e5</outgoing>
+<outgoing>
+node_80598737-9649-4e1f-a595-fe39279e0de9</outgoing>
+</exclusiveGateway>
+<exclusiveGateway id="node_ac290a31-5998-46e7-987e-84c787150472" name="Exclusive gateway" gatewayDirection="Diverging">
+<incoming>
+node_4bec2109-6f83-49e5-bedc-1d9068a51230</incoming>
+<outgoing>
+node_41d2dcdd-9679-4e2c-9d08-bce76d681b53</outgoing>
+<outgoing>
+node_23e7d7a7-55ae-4a17-8ece-e4b301fe339b</outgoing>
+</exclusiveGateway>
+<exclusiveGateway id="node_618da909-cc0a-4080-83a8-1eb758bf2df6" name="Exclusive gateway" gatewayDirection="Diverging">
+<incoming>
+node_24d3939f-d720-4b0b-a3c3-a26f6688b7a7</incoming>
+<outgoing>
+node_2e42c0d9-e265-4f5c-ba12-d4f69a7d1a72</outgoing>
+<outgoing>
+node_3e48d2fb-857c-4548-b607-850a3efad6e8</outgoing>
+</exclusiveGateway>
+<parallelGateway id="node_fc3c33e0-fe41-4a8d-8f2c-7a7dc32d2f13" name="Parallel gateway" gatewayDirection="Converging">
+<incoming>
+node_eed3a193-9d0f-4dad-a61d-460707dcc668</incoming>
+<incoming>
+node_f7116c0a-49ed-412b-b4e3-e4f8eda3eaff</incoming>
+<outgoing>
+node_bced4946-d60b-44d6-b38d-8ff11f6280ba</outgoing>
+</parallelGateway>
+<sequenceFlow id="node_484fbb05-9ca9-403c-960d-6d07c34b71f7" name="" sourceRef="node_04d21170-d9a4-43a2-bb88-e505f97044d5" targetRef="node_0cafd60e-9cad-4f8e-8a1a-8130d48f14cd"/>
+<sequenceFlow id="node_2c69b8fd-2780-45f9-9b88-ee203e334f36" name="" sourceRef="node_0cafd60e-9cad-4f8e-8a1a-8130d48f14cd" targetRef="node_153db147-ade1-4a7f-8c9d-4280e6698370"/>
+<sequenceFlow id="node_560d48e5-5c08-4efc-92c2-0bce5e682287" name="" sourceRef="node_74cc8cd8-d4ab-4e66-b013-d93de4a56b50" targetRef="node_a6844c6e-06fe-45d2-8272-9d3db5052cf4"/>
+<sequenceFlow id="node_80598737-9649-4e1f-a595-fe39279e0de9" name="" sourceRef="node_a6844c6e-06fe-45d2-8272-9d3db5052cf4" targetRef="node_05fc0311-f2ac-4510-a090-73de4074bfa3"/>
+<sequenceFlow id="node_b73fca53-0fff-4052-a6f3-adf3e67ae1e5" name="" sourceRef="node_a6844c6e-06fe-45d2-8272-9d3db5052cf4" targetRef="node_6dd1d843-0329-4df2-9003-e28fdea2b91b"/>
+<sequenceFlow id="node_659d7f84-8b36-47ac-b304-26a987b28539" name="" sourceRef="node_05fc0311-f2ac-4510-a090-73de4074bfa3" targetRef="node_da4a9dca-1e06-4d1e-b75d-183945306fb0"/>
+<sequenceFlow id="node_4fc5d80d-75d5-45c7-93aa-b4e3f3d32684" name="" sourceRef="node_7ea07943-8a6e-4f88-a367-63adb3b469e3" targetRef="node_49aa8499-d9e1-4e87-9d13-103e13011f2d"/>
+<sequenceFlow id="node_34a5edd1-c28f-4969-9cc2-4283b68a4d0a" name="" sourceRef="node_31afd581-cccf-4651-804a-9b448604faa8" targetRef="node_49aa8499-d9e1-4e87-9d13-103e13011f2d"/>
+<sequenceFlow id="node_b4371a16-8ce5-447c-ab26-e9628ba974fc" name="" sourceRef="node_da4a9dca-1e06-4d1e-b75d-183945306fb0" targetRef="node_49aa8499-d9e1-4e87-9d13-103e13011f2d"/>
+<sequenceFlow id="node_4bec2109-6f83-49e5-bedc-1d9068a51230" name="" sourceRef="node_a0d953f0-af95-493b-b062-d7af6e3b33f8" targetRef="node_ac290a31-5998-46e7-987e-84c787150472"/>
+<sequenceFlow id="node_23e7d7a7-55ae-4a17-8ece-e4b301fe339b" name="" sourceRef="node_ac290a31-5998-46e7-987e-84c787150472" targetRef="node_37a07149-d088-4b65-bbc2-1c28ea87059b"/>
+<sequenceFlow id="node_41d2dcdd-9679-4e2c-9d08-bce76d681b53" name="" sourceRef="node_ac290a31-5998-46e7-987e-84c787150472" targetRef="node_31afd581-cccf-4651-804a-9b448604faa8"/>
+<sequenceFlow id="node_f7116c0a-49ed-412b-b4e3-e4f8eda3eaff" name="" sourceRef="node_de091ed1-018e-4bd0-b616-d6c5d7820b29" targetRef="node_fc3c33e0-fe41-4a8d-8f2c-7a7dc32d2f13"/>
+<sequenceFlow id="node_eed3a193-9d0f-4dad-a61d-460707dcc668" name="" sourceRef="node_79998388-24b5-434e-b6ac-b2f7556edc20" targetRef="node_fc3c33e0-fe41-4a8d-8f2c-7a7dc32d2f13"/>
+<sequenceFlow id="node_bced4946-d60b-44d6-b38d-8ff11f6280ba" name="" sourceRef="node_fc3c33e0-fe41-4a8d-8f2c-7a7dc32d2f13" targetRef="node_a0d953f0-af95-493b-b062-d7af6e3b33f8"/>
+<sequenceFlow id="node_94794898-a901-4306-9aa0-52cf477806c8" name="" sourceRef="node_292dc75d-38f4-42f9-89ff-e759dad6888e" targetRef="node_7ea07943-8a6e-4f88-a367-63adb3b469e3"/>
+<sequenceFlow id="node_42da360d-5eec-46a1-9512-a4b923d6480d" name="" sourceRef="node_37a07149-d088-4b65-bbc2-1c28ea87059b" targetRef="node_292dc75d-38f4-42f9-89ff-e759dad6888e"/>
+<sequenceFlow id="node_24d3939f-d720-4b0b-a3c3-a26f6688b7a7" name="" sourceRef="node_153db147-ade1-4a7f-8c9d-4280e6698370" targetRef="node_618da909-cc0a-4080-83a8-1eb758bf2df6"/>
+<sequenceFlow id="node_3e48d2fb-857c-4548-b607-850a3efad6e8" name="" sourceRef="node_618da909-cc0a-4080-83a8-1eb758bf2df6" targetRef="node_74cc8cd8-d4ab-4e66-b013-d93de4a56b50"/>
+<sequenceFlow id="node_2e42c0d9-e265-4f5c-ba12-d4f69a7d1a72" name="" sourceRef="node_618da909-cc0a-4080-83a8-1eb758bf2df6" targetRef="node_f6d600ad-2313-4bd4-ad29-ff9928c4b687"/>
+<sequenceFlow id="node_c8680b94-c745-49cf-96b5-6d6f5f2267de" name="" sourceRef="node_75d23b75-73de-465d-b169-c674de094595" targetRef="node_95ec27fa-236e-4aa8-9d51-6a7319cef1a5"/>
+<sequenceFlow id="node_4798bbd4-7dd1-4e36-bbc5-e65f6dfa1d45" name="" sourceRef="node_6dd1d843-0329-4df2-9003-e28fdea2b91b" targetRef="node_de091ed1-018e-4bd0-b616-d6c5d7820b29"/>
+<sequenceFlow id="node_8e80dbea-4557-4f0a-9057-46967351910f" name="" sourceRef="node_6dd1d843-0329-4df2-9003-e28fdea2b91b" targetRef="node_79998388-24b5-434e-b6ac-b2f7556edc20"/>
+<sequenceFlow id="node_d95c8cca-91ff-4885-a646-b8312e829b03" name="" sourceRef="node_95ec27fa-236e-4aa8-9d51-6a7319cef1a5" targetRef="node_04d21170-d9a4-43a2-bb88-e505f97044d5"/>
+<sequenceFlow id="node_4238b12b-fb84-4480-bcdd-f98c15166863" name="" sourceRef="node_f6d600ad-2313-4bd4-ad29-ff9928c4b687" targetRef="node_04d21170-d9a4-43a2-bb88-e505f97044d5"/>
+</process>
+<bpmndi:BPMNDiagram id="id_-772344330">
+<bpmndi:BPMNPlane bpmnElement="proc_610023553">
+<bpmndi:BPMNShape bpmnElement="node_da4a9dca-1e06-4d1e-b75d-183945306fb0">
+<dc:Bounds x="1006.0" y="101.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_a0d953f0-af95-493b-b062-d7af6e3b33f8">
+<dc:Bounds x="1211.0" y="202.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_05fc0311-f2ac-4510-a090-73de4074bfa3">
+<dc:Bounds x="876.0" y="128.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_75d23b75-73de-465d-b169-c674de094595">
+<dc:Bounds x="1.0" y="187.5" width="25.0" height="25.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_618da909-cc0a-4080-83a8-1eb758bf2df6">
+<dc:Bounds x="596.0" y="182.5" width="25.0" height="25.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_f6d600ad-2313-4bd4-ad29-ff9928c4b687">
+<dc:Bounds x="671.0" y="215.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_49aa8499-d9e1-4e87-9d13-103e13011f2d">
+<dc:Bounds x="1806.0" y="178.5" width="25.0" height="25.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_7ea07943-8a6e-4f88-a367-63adb3b469e3">
+<dc:Bounds x="1676.0" y="171.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_fc3c33e0-fe41-4a8d-8f2c-7a7dc32d2f13">
+<dc:Bounds x="1136.0" y="211.5" width="25.0" height="25.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_ac290a31-5998-46e7-987e-84c787150472">
+<dc:Bounds x="1341.0" y="205.5" width="25.0" height="25.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_37a07149-d088-4b65-bbc2-1c28ea87059b">
+<dc:Bounds x="1416.0" y="161.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_74cc8cd8-d4ab-4e66-b013-d93de4a56b50">
+<dc:Bounds x="671.0" y="145.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_153db147-ade1-4a7f-8c9d-4280e6698370">
+<dc:Bounds x="466.0" y="168.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_292dc75d-38f4-42f9-89ff-e759dad6888e">
+<dc:Bounds x="1546.0" y="166.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_79998388-24b5-434e-b6ac-b2f7556edc20">
+<dc:Bounds x="1006.0" y="241.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_0cafd60e-9cad-4f8e-8a1a-8130d48f14cd">
+<dc:Bounds x="336.0" y="161.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_6dd1d843-0329-4df2-9003-e28fdea2b91b">
+<dc:Bounds x="876.0" y="198.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_31afd581-cccf-4651-804a-9b448604faa8">
+<dc:Bounds x="1416.0" y="231.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_a6844c6e-06fe-45d2-8272-9d3db5052cf4">
+<dc:Bounds x="801.0" y="164.5" width="25.0" height="25.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_de091ed1-018e-4bd0-b616-d6c5d7820b29">
+<dc:Bounds x="1006.0" y="171.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_95ec27fa-236e-4aa8-9d51-6a7319cef1a5">
+<dc:Bounds x="76.0" y="180.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape bpmnElement="node_04d21170-d9a4-43a2-bb88-e505f97044d5">
+<dc:Bounds x="206.0" y="183.0" width="80.0" height="40.0"/>
+<bpmndi:BPMNLabel/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNEdge bpmnElement="node_34a5edd1-c28f-4969-9cc2-4283b68a4d0a">
+<di:waypoint x="1456.0" y="251.0"/>
+<di:waypoint x="1586.0" y="246.0"/>
+<di:waypoint x="1716.0" y="246.0"/>
+<di:waypoint x="1818.5" y="191.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_4238b12b-fb84-4480-bcdd-f98c15166863">
+<di:waypoint x="711.0" y="235.0"/>
+<di:waypoint x="608.5" y="239.0"/>
+<di:waypoint x="506.0" y="239.0"/>
+<di:waypoint x="376.0" y="239.0"/>
+<di:waypoint x="246.0" y="203.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_3e48d2fb-857c-4548-b607-850a3efad6e8">
+<di:waypoint x="608.5" y="195.0"/>
+<di:waypoint x="711.0" y="165.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_f7116c0a-49ed-412b-b4e3-e4f8eda3eaff">
+<di:waypoint x="1046.0" y="191.0"/>
+<di:waypoint x="1148.5" y="224.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_560d48e5-5c08-4efc-92c2-0bce5e682287">
+<di:waypoint x="711.0" y="165.0"/>
+<di:waypoint x="813.5" y="177.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_42da360d-5eec-46a1-9512-a4b923d6480d">
+<di:waypoint x="1456.0" y="181.0"/>
+<di:waypoint x="1586.0" y="186.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_2c69b8fd-2780-45f9-9b88-ee203e334f36">
+<di:waypoint x="376.0" y="181.0"/>
+<di:waypoint x="506.0" y="188.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_b73fca53-0fff-4052-a6f3-adf3e67ae1e5">
+<di:waypoint x="813.5" y="177.0"/>
+<di:waypoint x="916.0" y="218.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_eed3a193-9d0f-4dad-a61d-460707dcc668">
+<di:waypoint x="1046.0" y="261.0"/>
+<di:waypoint x="1148.5" y="224.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_bced4946-d60b-44d6-b38d-8ff11f6280ba">
+<di:waypoint x="1148.5" y="224.0"/>
+<di:waypoint x="1251.0" y="222.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_d95c8cca-91ff-4885-a646-b8312e829b03">
+<di:waypoint x="116.0" y="200.0"/>
+<di:waypoint x="246.0" y="203.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_4bec2109-6f83-49e5-bedc-1d9068a51230">
+<di:waypoint x="1251.0" y="222.0"/>
+<di:waypoint x="1353.5" y="218.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_8e80dbea-4557-4f0a-9057-46967351910f">
+<di:waypoint x="916.0" y="218.0"/>
+<di:waypoint x="1046.0" y="261.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_b4371a16-8ce5-447c-ab26-e9628ba974fc">
+<di:waypoint x="1046.0" y="121.0"/>
+<di:waypoint x="1148.5" y="128.0"/>
+<di:waypoint x="1251.0" y="128.0"/>
+<di:waypoint x="1353.5" y="128.0"/>
+<di:waypoint x="1456.0" y="128.0"/>
+<di:waypoint x="1586.0" y="128.0"/>
+<di:waypoint x="1716.0" y="128.0"/>
+<di:waypoint x="1818.5" y="191.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_4798bbd4-7dd1-4e36-bbc5-e65f6dfa1d45">
+<di:waypoint x="916.0" y="218.0"/>
+<di:waypoint x="1046.0" y="191.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_484fbb05-9ca9-403c-960d-6d07c34b71f7">
+<di:waypoint x="246.0" y="203.0"/>
+<di:waypoint x="376.0" y="181.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_c8680b94-c745-49cf-96b5-6d6f5f2267de">
+<di:waypoint x="13.5" y="200.0"/>
+<di:waypoint x="116.0" y="200.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_659d7f84-8b36-47ac-b304-26a987b28539">
+<di:waypoint x="916.0" y="148.0"/>
+<di:waypoint x="1046.0" y="121.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_41d2dcdd-9679-4e2c-9d08-bce76d681b53">
+<di:waypoint x="1353.5" y="218.0"/>
+<di:waypoint x="1456.0" y="251.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_2e42c0d9-e265-4f5c-ba12-d4f69a7d1a72">
+<di:waypoint x="608.5" y="195.0"/>
+<di:waypoint x="711.0" y="235.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_24d3939f-d720-4b0b-a3c3-a26f6688b7a7">
+<di:waypoint x="506.0" y="188.0"/>
+<di:waypoint x="608.5" y="195.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_23e7d7a7-55ae-4a17-8ece-e4b301fe339b">
+<di:waypoint x="1353.5" y="218.0"/>
+<di:waypoint x="1456.0" y="181.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_4fc5d80d-75d5-45c7-93aa-b4e3f3d32684">
+<di:waypoint x="1716.0" y="191.0"/>
+<di:waypoint x="1818.5" y="191.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_94794898-a901-4306-9aa0-52cf477806c8">
+<di:waypoint x="1586.0" y="186.0"/>
+<di:waypoint x="1716.0" y="191.0"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge bpmnElement="node_80598737-9649-4e1f-a595-fe39279e0de9">
+<di:waypoint x="813.5" y="177.0"/>
+<di:waypoint x="916.0" y="148.0"/>
+</bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane>
+</bpmndi:BPMNDiagram>
+<qbp:processSimulationInfo id="qbp_cd1f852b-5cb3-f974-16b8-bee29e18a397" processInstances="1000" startDateTime="2025-01-12T08:00:00.000Z" currency="EUR"><qbp:arrivalRateDistribution type="EXPONENTIAL" mean="NaN" arg1="946.11" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:arrivalRateDistribution><qbp:timetables><qbp:timetable id="QBP_DEFAULT_TIMETABLE" default="true" name="Default"><qbp:rules><qbp:rule fromTime="09:00:00.000+00:00" toTime="17:00:00.000+00:00" fromWeekDay="MONDAY" toWeekDay="FRIDAY"/></qbp:rules></qbp:timetable><qbp:timetable id="QBP_247_TIMETABLE" default="false" name="24/7"><qbp:rules><qbp:rule fromTime="00:00:00.000+00:00" toTime="23:59:59.999+00:00" fromWeekDay="MONDAY" toWeekDay="SUNDAY"/></qbp:rules></qbp:timetable><qbp:timetable id="qbp_ce94d548-326b-b37c-f679-483855511ff4" default="false" name="ROLE2_3"><qbp:rules><qbp:rule fromTime="07:00:00.000+00:00" toTime="23:59:00.000+00:00" fromWeekDay="MONDAY" toWeekDay="FRIDAY"/></qbp:rules></qbp:timetable><qbp:timetable id="qbp_c3eda5b2-bd90-0574-d72e-a1323be92d1d" default="false" name="ROLE_1_2_3"><qbp:rules><qbp:rule fromTime="08:00:00.000+00:00" toTime="23:59:00.000+00:00" fromWeekDay="MONDAY" toWeekDay="SUNDAY"/></qbp:rules></qbp:timetable></qbp:timetables><qbp:resources><qbp:resource id="QBP_DEFAULT_RESOURCE" name="ROLE1" totalAmount="4" costPerHour="0" timetableId="qbp_c3eda5b2-bd90-0574-d72e-a1323be92d1d"/><qbp:resource id="qbp_5643228e-41e0-ee65-353d-6ce956eb1722" name="ROLE2" totalAmount="20" costPerHour="0" timetableId="qbp_c3eda5b2-bd90-0574-d72e-a1323be92d1d"/><qbp:resource id="qbp_9ebf57b4-3cf4-729a-90d1-fd4014eaa493" name="ROLE3" totalAmount="6" costPerHour="0" timetableId="qbp_c3eda5b2-bd90-0574-d72e-a1323be92d1d"/><qbp:resource id="qbp_4b293202-12e3-86e2-62e4-bc075449d507" name="ROLE4" totalAmount="1" costPerHour="0" timetableId="QBP_247_TIMETABLE"/></qbp:resources><qbp:elements><qbp:element id="qbp_d9d12dff-af43-2bb7-2a93-896372ee179f" elementId="node_74cc8cd8-d4ab-4e66-b013-d93de4a56b50"><qbp:durationDistribution type="NORMAL" mean="7162.04" arg1="993.8" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_5cb3c989-fea7-2000-f978-8863c74bd24b" elementId="node_153db147-ade1-4a7f-8c9d-4280e6698370"><qbp:durationDistribution type="EXPONENTIAL" mean="NaN" arg1="1247.74" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_d3d8a12d-d0c4-1154-c173-66cb962f50e5" elementId="node_04d21170-d9a4-43a2-bb88-e505f97044d5"><qbp:durationDistribution type="EXPONENTIAL" mean="NaN" arg1="7147.98" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_94697088-9ef7-3ef1-19fd-aabbebba1111" elementId="node_f6d600ad-2313-4bd4-ad29-ff9928c4b687"><qbp:durationDistribution type="NORMAL" mean="0" arg1="0" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_4b293202-12e3-86e2-62e4-bc075449d507</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_6eeac700-f1aa-5819-7865-dec82b5abf7c" elementId="node_a0d953f0-af95-493b-b062-d7af6e3b33f8"><qbp:durationDistribution type="NORMAL" mean="3663.69" arg1="2489.37" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_5643228e-41e0-ee65-353d-6ce956eb1722</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_beb68e78-fe42-dee7-3c86-d99c3582716b" elementId="node_da4a9dca-1e06-4d1e-b75d-183945306fb0"><qbp:durationDistribution type="NORMAL" mean="3162.34" arg1="1285.15" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_d128bdd9-3efa-0e38-6d52-35b1e61ca771" elementId="node_7ea07943-8a6e-4f88-a367-63adb3b469e3"><qbp:durationDistribution type="NORMAL" mean="3591.25" arg1="716.74" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_42d3be46-af16-c291-9f00-14b0e62cb0d5" elementId="node_95ec27fa-236e-4aa8-9d51-6a7319cef1a5"><qbp:durationDistribution type="NORMAL" mean="4040.25" arg1="602.99" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_5643228e-41e0-ee65-353d-6ce956eb1722</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_9691dec2-8a5f-c503-6d3d-4a499b346e2e" elementId="node_292dc75d-38f4-42f9-89ff-e759dad6888e"><qbp:durationDistribution type="FIXED" mean="1690.8" arg1="1690.4" arg2="1691.2"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_f67b636b-952a-2848-563c-a3df778dc2ea" elementId="node_79998388-24b5-434e-b6ac-b2f7556edc20"><qbp:durationDistribution type="FIXED" mean="214.8" arg1="214.4" arg2="215.2"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_9b097d59-a5b7-04a5-4218-7e32254a74b8" elementId="node_31afd581-cccf-4651-804a-9b448604faa8"><qbp:durationDistribution type="EXPONENTIAL" mean="NaN" arg1="4789.37" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_5643228e-41e0-ee65-353d-6ce956eb1722</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_851e64f5-b915-8914-05f6-0e2bce85416f" elementId="node_6dd1d843-0329-4df2-9003-e28fdea2b91b"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="7104" arg2="12432"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_9ebf57b4-3cf4-729a-90d1-fd4014eaa493</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_1b5d630c-0be5-7c3f-577c-e0f59806fa33" elementId="node_37a07149-d088-4b65-bbc2-1c28ea87059b"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="3497.6" arg2="3498.4"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_5643228e-41e0-ee65-353d-6ce956eb1722</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_c6f32b40-7835-895a-b242-40aa607ce777" elementId="node_05fc0311-f2ac-4510-a090-73de4074bfa3"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="3639.6" arg2="10716.6"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>qbp_9ebf57b4-3cf4-729a-90d1-fd4014eaa493</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_fe0a0d47-0f49-4477-69a1-d21f118bbe71" elementId="node_0cafd60e-9cad-4f8e-8a1a-8130d48f14cd"><qbp:durationDistribution type="NORMAL" mean="3041.24" arg1="1141.49" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_db0c8ed3-6732-ffb6-2219-6c9e5059ccbd" elementId="node_de091ed1-018e-4bd0-b616-d6c5d7820b29"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="3538.8" arg2="10764"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>QBP_DEFAULT_RESOURCE</qbp:resourceId></qbp:resourceIds></qbp:element></qbp:elements><qbp:sequenceFlows><qbp:sequenceFlow elementId="node_b73fca53-0fff-4052-a6f3-adf3e67ae1e5" executionProbability="0.544"/><qbp:sequenceFlow elementId="node_80598737-9649-4e1f-a595-fe39279e0de9" executionProbability="0.456"/><qbp:sequenceFlow elementId="node_41d2dcdd-9679-4e2c-9d08-bce76d681b53" executionProbability="0.2647"/><qbp:sequenceFlow elementId="node_23e7d7a7-55ae-4a17-8ece-e4b301fe339b" executionProbability="0.7353000000000001"/><qbp:sequenceFlow elementId="node_2e42c0d9-e265-4f5c-ba12-d4f69a7d1a72" executionProbability="0.5136"/><qbp:sequenceFlow elementId="node_3e48d2fb-857c-4548-b607-850a3efad6e8" executionProbability="0.4864"/></qbp:sequenceFlows><qbp:statsOptions trimStartProcessInstances="0.05" trimEndProcessInstances="0.05"/></qbp:processSimulationInfo><qbpapi:Results xmlns:qbpapi="http://www.qbp-simulator.com/ApiSchema201212"><qbpapi:Results><qbpapi:process><qbpapi:minCycleTime>886156.997</qbpapi:minCycleTime><qbpapi:averageCycleTime>8016787.855214449</qbpapi:averageCycleTime><qbpapi:maxCycleTime>13833717.602</qbpapi:maxCycleTime><qbpapi:totalCycleTime>14401423.137</qbpapi:totalCycleTime><qbpapi:minCost>0</qbpapi:minCost><qbpapi:averageCost>0</qbpapi:averageCost><qbpapi:maxCost>0</qbpapi:maxCost><qbpapi:totalCost>0</qbpapi:totalCost><qbpapi:minDuration>597556.997</qbpapi:minDuration><qbpapi:averageDuration>5344417.655214439</qbpapi:averageDuration><qbpapi:maxDuration>9219717.602</qbpapi:maxDuration><qbpapi:processInstances>900</qbpapi:processInstances></qbpapi:process><qbpapi:elements><qbpapi:element id="proc_610023553.node_74cc8cd8-d4ab-4e66-b013-d93de4a56b50" name="Ask_for_approval"><qbpapi:duration><qbpapi:min>6278.14</qbpapi:min><qbpapi:max>1078925.944</qbpapi:max><qbpapi:average>610891.85273</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>1071447.4530000687</qbpapi:max><qbpapi:average>603680.3997577778</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>548340</qbpapi:max><qbpapi:average>306830.93333333335</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>900</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_153db147-ade1-4a7f-8c9d-4280e6698370" name="Ask_for_availability"><qbpapi:duration><qbpapi:min>223.532</qbpapi:min><qbpapi:max>1075188.848</qbpapi:max><qbpapi:average>602123.0762612612</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>1074730.3420000076</qbpapi:max><qbpapi:average>600917.4778177015</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>548340</qbpapi:max><qbpapi:average>301102.1303656598</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>1887</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_04d21170-d9a4-43a2-bb88-e505f97044d5" name="Check_suppliers_equipment"><qbpapi:duration><qbpapi:min>1779.761</qbpapi:min><qbpapi:max>1081487.989</qbpapi:max><qbpapi:average>564055.0742352939</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>1073255.226999998</qbpapi:max><qbpapi:average>556935.4607403334</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>548340</qbpapi:max><qbpapi:average>280961.2082670906</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>1887</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_f6d600ad-2313-4bd4-ad29-ff9928c4b687" name="DUMMY"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>987</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_49aa8499-d9e1-4e87-9d13-103e13011f2d" name="END EVENT"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>900</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_ac290a31-5998-46e7-987e-84c787150472" name="Exclusive gateway"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>473</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_a6844c6e-06fe-45d2-8272-9d3db5052cf4" name="Exclusive gateway"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>900</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_618da909-cc0a-4080-83a8-1eb758bf2df6" name="Exclusive gateway"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>1887</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_a0d953f0-af95-493b-b062-d7af6e3b33f8" name="Inspect_received_plant"><qbpapi:duration><qbpapi:min>9.936</qbpapi:min><qbpapi:max>11714.973</qbpapi:max><qbpapi:average>4151.900932346724</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>28860</qbpapi:max><qbpapi:average>2379.5771670190275</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>473</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_da4a9dca-1e06-4d1e-b75d-183945306fb0" name="Notify_rejection"><qbpapi:duration><qbpapi:min>5118.775</qbpapi:min><qbpapi:max>1048885.887</qbpapi:max><qbpapi:average>592615.0027658086</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>1660.7509999275208</qbpapi:min><qbpapi:max>1046585.3599998951</qbpapi:max><qbpapi:average>589429.6919156812</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>519480</qbpapi:max><qbpapi:average>296339.57845433254</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>427</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_fc3c33e0-fe41-4a8d-8f2c-7a7dc32d2f13" name="Parallel gateway"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>473</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_7ea07943-8a6e-4f88-a367-63adb3b469e3" name="Pay_invoice"><qbpapi:duration><qbpapi:min>3358.47</qbpapi:min><qbpapi:max>958476.0349999999</qbpapi:max><qbpapi:average>447572.9847714288</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>955263.0769999027</qbpapi:max><qbpapi:average>444024.99431428907</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>490620</qbpapi:max><qbpapi:average>225458.74285714285</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>350</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_95ec27fa-236e-4aa8-9d51-6a7319cef1a5" name="Plant_rent_request"><qbpapi:duration><qbpapi:min>2216.452</qbpapi:min><qbpapi:max>6039.823</qbpapi:max><qbpapi:average>4070.080093333334</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>900</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_292dc75d-38f4-42f9-89ff-e759dad6888e" name="Receive_invoice"><qbpapi:duration><qbpapi:min>1690.8</qbpapi:min><qbpapi:max>979581.1259999999</qbpapi:max><qbpapi:average>509056.4771828579</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>977890.3259999752</qbpapi:max><qbpapi:average>507365.67718285695</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>490620</qbpapi:max><qbpapi:average>253669.54285714286</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>350</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_79998388-24b5-434e-b6ac-b2f7556edc20" name="Record_engagement"><qbpapi:duration><qbpapi:min>214.8</qbpapi:min><qbpapi:max>1012217.9750000001</qbpapi:max><qbpapi:average>591270.6299365753</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>1012003.1749999523</qbpapi:max><qbpapi:average>591055.8299365744</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>519480</qbpapi:max><qbpapi:average>296296.23678646935</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>473</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_31afd581-cccf-4651-804a-9b448604faa8" name="Reject_plant_and_send_it_backReject_plant_and_send_it_back"><qbpapi:duration><qbpapi:min>3.368</qbpapi:min><qbpapi:max>21261.301</qbpapi:max><qbpapi:average>4472.673715447154</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>28860</qbpapi:max><qbpapi:average>2580.9756097560976</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>123</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_6dd1d843-0329-4df2-9003-e28fdea2b91b" name="Return_approval"><qbpapi:duration><qbpapi:min>7118.092</qbpapi:min><qbpapi:max>12419.033</qbpapi:max><qbpapi:average>9558.768031712469</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>28860</qbpapi:max><qbpapi:average>5178.646934460888</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>473</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_37a07149-d088-4b65-bbc2-1c28ea87059b" name="Return_plant_accepted"><qbpapi:duration><qbpapi:min>3497.6</qbpapi:min><qbpapi:max>3498.399</qbpapi:max><qbpapi:average>3498.0090285714277</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>28860</qbpapi:max><qbpapi:average>1814.057142857143</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>350</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_05fc0311-f2ac-4510-a090-73de4074bfa3" name="Return_rejection"><qbpapi:duration><qbpapi:min>3644.247</qbpapi:min><qbpapi:max>10709.563</qbpapi:max><qbpapi:average>7156.391428571432</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>28860</qbpapi:max><qbpapi:average>3582.154566744731</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>427</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_75d23b75-73de-465d-b169-c674de094595" name="START EVENT"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>900</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_0cafd60e-9cad-4f8e-8a1a-8130d48f14cd" name="Select_compliant_plant"><qbpapi:duration><qbpapi:min>3252.598</qbpapi:min><qbpapi:max>1075335.355</qbpapi:max><qbpapi:average>622333.6162729199</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>1071819.2219998837</qbpapi:max><qbpapi:average>619316.6424573347</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>548340</qbpapi:max><qbpapi:average>312233.5453100159</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>1887</qbpapi:count></qbpapi:element><qbpapi:element id="proc_610023553.node_de091ed1-018e-4bd0-b616-d6c5d7820b29" name="Send_confirmation_to_supplier"><qbpapi:duration><qbpapi:min>7327.863</qbpapi:min><qbpapi:max>1018708.337</qbpapi:max><qbpapi:average>597051.377602537</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>1009603.4119999409</qbpapi:max><qbpapi:average>589800.8620909128</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>519480</qbpapi:max><qbpapi:average>298431.754756871</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>473</qbpapi:count></qbpapi:element></qbpapi:elements><qbpapi:resources><qbpapi:resource id="qbp_5643228e-41e0-ee65-353d-6ce956eb1722"><qbpapi:utilization>0.041459422761886904</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="QBP_DEFAULT_RESOURCE"><qbpapi:utilization>0.9952679941989162</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="qbp_9ebf57b4-3cf4-729a-90d1-fd4014eaa493"><qbpapi:utilization>0.14644909707358925</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="qbp_4b293202-12e3-86e2-62e4-bc075449d507"><qbpapi:utilization>0</qbpapi:utilization></qbpapi:resource></qbpapi:resources></qbpapi:Results><qbpapi:CycleTimesData><qbpapi:min>886156.997</qbpapi:min><qbpapi:max>13833717.602</qbpapi:max><qbpapi:binWidth>1294757</qbpapi:binWidth><qbpapi:values><qbpapi:value>38</qbpapi:value><qbpapi:value>15</qbpapi:value><qbpapi:value>48</qbpapi:value><qbpapi:value>104</qbpapi:value><qbpapi:value>130</qbpapi:value><qbpapi:value>170</qbpapi:value><qbpapi:value>144</qbpapi:value><qbpapi:value>146</qbpapi:value><qbpapi:value>72</qbpapi:value><qbpapi:value>33</qbpapi:value></qbpapi:values></qbpapi:CycleTimesData><qbpapi:CycleTimesInTimetableData><qbpapi:min>597556.997</qbpapi:min><qbpapi:max>9219717.602</qbpapi:max><qbpapi:binWidth>862217</qbpapi:binWidth><qbpapi:values><qbpapi:value>38</qbpapi:value><qbpapi:value>15</qbpapi:value><qbpapi:value>48</qbpapi:value><qbpapi:value>104</qbpapi:value><qbpapi:value>130</qbpapi:value><qbpapi:value>170</qbpapi:value><qbpapi:value>144</qbpapi:value><qbpapi:value>145</qbpapi:value><qbpapi:value>73</qbpapi:value><qbpapi:value>33</qbpapi:value></qbpapi:values></qbpapi:CycleTimesInTimetableData><qbpapi:WaitingTimesData><qbpapi:min>573845.9730000496</qbpapi:min><qbpapi:max>9077902.394000053</qbpapi:max><qbpapi:binWidth>850406</qbpapi:binWidth><qbpapi:values><qbpapi:value>32</qbpapi:value><qbpapi:value>19</qbpapi:value><qbpapi:value>33</qbpapi:value><qbpapi:value>93</qbpapi:value><qbpapi:value>107</qbpapi:value><qbpapi:value>74</qbpapi:value><qbpapi:value>230</qbpapi:value><qbpapi:value>176</qbpapi:value><qbpapi:value>92</qbpapi:value><qbpapi:value>44</qbpapi:value></qbpapi:values></qbpapi:WaitingTimesData><qbpapi:CostsData><qbpapi:min>0</qbpapi:min><qbpapi:max>5e-324</qbpapi:max><qbpapi:binWidth>1</qbpapi:binWidth><qbpapi:values><qbpapi:value>900</qbpapi:value></qbpapi:values></qbpapi:CostsData></qbpapi:Results></definitions>
