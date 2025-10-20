@@ -1,0 +1,13 @@
+Name: Process Mining on Real Data Using WoPeD, ProM, and Python
+Author: Kateryna Skurativska
+Professor: Massimiliano De Leoni
+
+This project focuses on analyzing and simulating the process of renting specialized construc-
+tion equipment “plants”) for site engineers at BuildIT to support the efficient execution of
+public works projects. The goal is to uncover insights into the company’s process dynamics,
+evaluate performance, and identify opportunities for optimization.
+The dataset used for analysis contains 7,339 traces and 15 unique events (30, if start and
+complete events are considered separately). The process exhibits high variability, with 791
+unique variants. However, an exploration of the variant explorer in ProM reveals that many
+variants cover only a single trace. Each trace also includes additional attributes, such as the
+resource, which will be utilized later in the process simulation stage.
